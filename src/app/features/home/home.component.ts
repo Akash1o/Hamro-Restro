@@ -1,6 +1,5 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
-import { MessageService } from 'primeng/api';
 import { CartService } from '../../core/services/cart.service';
 import { FoodService } from '../../core/services/food.service';
 import { FoodCategory, FoodItem } from '../../models/food.model';
@@ -22,7 +21,6 @@ export class HomeComponent {
   constructor(
     private foodService: FoodService,
     private cartService: CartService,
-    private messageService: MessageService,
     private router: Router
   ) {}
 
@@ -46,16 +44,10 @@ export class HomeComponent {
 
   onQuickAdd(food: FoodItem): void {
     this.cartService.addItem(food, 1);
-    this.showAddedToast(food);
   }
 
-  showAddedToast(food: FoodItem): void {
-    this.messageService.add({
-      severity: 'success',
-      summary: 'Added to Cart',
-      detail: `${food.name} added to your order.`,
-      life: 2500,
-    });
+  showAddedToast(_food: FoodItem): void {
+    // Cart badge updates reactively via CartService
   }
 
   trackById(_index: number, item: { id: string }): string {

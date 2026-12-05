@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { MessageService } from 'primeng/api';
 import { BehaviorSubject, Observable, combineLatest, map } from 'rxjs';
 import { CartService } from '../../core/services/cart.service';
 import { FoodService } from '../../core/services/food.service';
@@ -55,7 +54,6 @@ export class MenuComponent implements OnInit {
   constructor(
     private foodService: FoodService,
     private cartService: CartService,
-    private messageService: MessageService,
     private route: ActivatedRoute
   ) {}
 
@@ -98,16 +96,10 @@ export class MenuComponent implements OnInit {
 
   onQuickAdd(food: FoodItem): void {
     this.cartService.addItem(food, 1);
-    this.showAddedToast(food);
   }
 
-  showAddedToast(food: FoodItem): void {
-    this.messageService.add({
-      severity: 'success',
-      summary: 'Added to Cart',
-      detail: `${food.name} added to your order.`,
-      life: 2500,
-    });
+  showAddedToast(_food: FoodItem): void {
+    // Cart badge updates reactively via CartService
   }
 
   trackById(_index: number, item: { id: string }): string {

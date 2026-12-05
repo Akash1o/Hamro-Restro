@@ -51,13 +51,14 @@
         routerLink="/cart"
         (click)="closeMobileMenu()"
         aria-label="View shopping cart"
-        class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-sm transition"
+        class="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-sm transition"
       >
-        <i class="pi pi-shopping-bag text-sm"></i>
+        <i class="pi pi-shopping-cart text-sm"></i>
         <span class="hidden sm:inline">Cart</span>
         <span
           *ngIf="(itemCount$ | async) as count"
-          class="min-w-[20px] h-5 px-1.5 rounded-full bg-white text-brand-600 text-xs font-bold flex items-center justify-center"
+          [class.scale-125]="badgeBump"
+          class="min-w-[20px] h-5 px-1.5 rounded-full bg-white text-brand-600 text-xs font-extrabold flex items-center justify-center transition-transform duration-200"
         >
           {{ count }}
         </span>
@@ -141,10 +142,11 @@
     class="relative flex flex-col items-center justify-center gap-0.5 py-1 px-4 rounded-xl text-charcoal-500 hover:text-brand-600 transition"
   >
     <div class="relative">
-      <i class="pi pi-shopping-bag text-lg"></i>
+      <i class="pi pi-shopping-cart text-lg"></i>
       <span
         *ngIf="(itemCount$ | async) as count"
-        class="absolute -top-1.5 -right-2.5 min-w-[18px] h-[18px] px-1 rounded-full bg-brand-600 text-white text-[10px] font-bold flex items-center justify-center"
+        [class.scale-125]="badgeBump"
+        class="absolute -top-1.5 -right-2.5 min-w-[18px] h-[18px] px-1 rounded-full bg-brand-600 text-white text-[10px] font-bold flex items-center justify-center transition-transform duration-200"
       >
         {{ count }}
       </span>
@@ -152,3 +154,19 @@
     <span class="text-[11px] font-semibold">Cart</span>
   </a>
 </nav>
+
+<!-- Floating Mini Cart Icon with Live Count Badge -->
+<a
+  *ngIf="showFloatingCart && (itemCount$ | async) as count"
+  routerLink="/cart"
+  aria-label="Open cart"
+  [class.scale-110]="badgeBump"
+  class="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-40 w-14 h-14 rounded-full bg-brand-600 hover:bg-brand-700 text-white shadow-lg flex items-center justify-center transition-transform duration-200 active:scale-95"
+>
+  <i class="pi pi-shopping-cart text-xl"></i>
+  <span
+    class="absolute -top-1 -right-1 min-w-[22px] h-[22px] px-1.5 rounded-full bg-charcoal-900 text-white text-xs font-extrabold flex items-center justify-center border-2 border-white shadow-sm"
+  >
+    {{ count }}
+  </span>
+</a>
