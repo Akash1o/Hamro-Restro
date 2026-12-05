@@ -1,0 +1,311 @@
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <div class="flex items-center justify-between mb-6">
+    <div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-charcoal-900">Checkout</h1>
+      <p class="text-sm text-charcoal-500 mt-1">Complete your delivery or pickup details</p>
+    </div>
+    <a
+      routerLink="/cart"
+      class="text-sm font-semibold text-brand-600 hover:text-brand-700 inline-flex items-center gap-1.5"
+    >
+      <i class="pi pi-arrow-left text-xs"></i>
+      <span>Back to Cart</span>
+    </a>
+  </div>
+
+  <form
+    [formGroup]="checkoutForm"
+    (ngSubmit)="placeOrder()"
+    class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
+    novalidate
+  >
+    <!-- Left Form Column -->
+    <div class="lg:col-span-8 space-y-6">
+      <!-- Order Type -->
+      <section class="bg-white rounded-2xl border border-warm-border p-5 sm:p-6 shadow-card space-y-4">
+        <h2 class="text-lg font-extrabold text-charcoal-900">1. Order Type</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button
+            type="button"
+            (click)="setOrderType('delivery')"
+            class="p-4 rounded-xl border-2 text-left flex items-center gap-3.5 transition"
+            [ngClass]="
+              orderType === 'delivery'
+                ? 'border-brand-600 bg-brand-50/70'
+                : 'border-warm-border hover:border-gray-300'
+            "
+          >
+            <span class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center shrink-0">
+              <i class="pi pi-truck"></i>
+            </span>
+            <div>
+              <p class="font-bold text-sm text-charcoal-900">Delivery</p>
+              <p class="text-xs text-charcoal-500">25–35 mins &bull; Rs. 100 fee</p>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            (click)="setOrderType('pickup')"
+            class="p-4 rounded-xl border-2 text-left flex items-center gap-3.5 transition"
+            [ngClass]="
+              orderType === 'pickup'
+                ? 'border-brand-600 bg-brand-50/70'
+                : 'border-warm-border hover:border-gray-300'
+            "
+          >
+            <span class="w-10 h-10 rounded-xl bg-charcoal-900 text-white flex items-center justify-center shrink-0">
+              <i class="pi pi-shopping-bag"></i>
+            </span>
+            <div>
+              <p class="font-bold text-sm text-charcoal-900">Pickup</p>
+              <p class="text-xs text-charcoal-500">15–20 mins &bull; Free</p>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- Customer Details -->
+      <section class="bg-white rounded-2xl border border-warm-border p-5 sm:p-6 shadow-card space-y-4">
+        <h2 class="text-lg font-extrabold text-charcoal-900">2. Customer Information</h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="sm:col-span-2">
+            <label for="fullName" class="block text-xs font-bold uppercase tracking-wider text-charcoal-600 mb-1.5">
+              Full Name *
+            </label>
+            <input
+              id="fullName"
+              type="text"
+              formControlName="fullName"
+              placeholder="Aarav Shrestha"
+              class="w-full px-4 py-3 rounded-xl border border-warm-border text-sm focus:outline-none focus:ring-2 focus:ring-brand-600/30 focus:border-brand-600"
+              [ngClass]="{ 'border-red-500': hasError('fullName') }"
+            />
+            <p *ngIf="hasError('fullName')" class="text-xs text-red-600 mt-1">
+              Please enter your full name (at least 2 characters).
+            </p>
+          </div>
+
+          <div>
+            <label for="phone" class="block text-xs font-bold uppercase tracking-wider text-charcoal-600 mb-1.5">
+              Phone Number *
+            </label>
+            <input
+              id="phone"
+              type="tel"
+              formControlName="phone"
+              placeholder="+977 980-1234567"
+              class="w-full px-4 py-3 rounded-xl border border-warm-border text-sm focus:outline-none focus:ring-2 focus:ring-brand-600/30 focus:border-brand-600"
+              [ngClass]="{ 'border-red-500': hasError('phone') }"
+            />
+            <p *ngIf="hasError('phone')" class="text-xs text-red-600 mt-1">
+              Please enter a valid phone number.
+            </p>
+          </div>
+
+          <div>
+            <label for="email" class="block text-xs font-bold uppercase tracking-wider text-charcoal-600 mb-1.5">
+              Email Address *
+            </label>
+            <input
+              id="email"
+              type="email"
+              formControlName="email"
+              placeholder="aarav@example.com"
+              class="w-full px-4 py-3 rounded-xl border border-warm-border text-sm focus:outline-none focus:ring-2 focus:ring-brand-600/30 focus:border-brand-600"
+              [ngClass]="{ 'border-red-500': hasError('email') }"
+            />
+            <p *ngIf="hasError('email')" class="text-xs text-red-600 mt-1">
+              Please enter a valid email address.
+            </p>
+          </div>
+
+          <div *ngIf="orderType === 'delivery'" class="sm:col-span-2">
+            <label for="address" class="block text-xs font-bold uppercase tracking-wider text-charcoal-600 mb-1.5">
+              Delivery Address *
+            </label>
+            <input
+              id="address"
+              type="text"
+              formControlName="address"
+              placeholder="Jhamsikhel, Lalitpur - Ward 3, Near Big Mart"
+              class="w-full px-4 py-3 rounded-xl border border-warm-border text-sm focus:outline-none focus:ring-2 focus:ring-brand-600/30 focus:border-brand-600"
+              [ngClass]="{ 'border-red-500': hasError('address') }"
+            />
+            <p *ngIf="hasError('address')" class="text-xs text-red-600 mt-1">
+              Please enter your delivery street address.
+            </p>
+          </div>
+
+          <div class="sm:col-span-2">
+            <label for="instructions" class="block text-xs font-bold uppercase tracking-wider text-charcoal-600 mb-1.5">
+              {{ orderType === 'delivery' ? 'Delivery Instructions (Optional)' : 'Pickup Note (Optional)' }}
+            </label>
+            <textarea
+              id="instructions"
+              rows="2"
+              formControlName="instructions"
+              placeholder="Call upon arrival at the main gate, extra achar please."
+              class="w-full px-4 py-3 rounded-xl border border-warm-border text-sm focus:outline-none focus:ring-2 focus:ring-brand-600/30 focus:border-brand-600"
+            ></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- Payment Method -->
+      <section class="bg-white rounded-2xl border border-warm-border p-5 sm:p-6 shadow-card space-y-4">
+        <h2 class="text-lg font-extrabold text-charcoal-900">3. Payment Method</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button
+            type="button"
+            (click)="setPaymentMethod('cash_on_delivery')"
+            [disabled]="orderType === 'pickup'"
+            class="p-4 rounded-xl border-2 text-left flex items-center gap-3 transition disabled:opacity-45 disabled:cursor-not-allowed"
+            [ngClass]="
+              paymentMethod === 'cash_on_delivery'
+                ? 'border-brand-600 bg-brand-50/70'
+                : 'border-warm-border hover:border-gray-300'
+            "
+          >
+            <span class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+              <i class="pi pi-wallet text-base"></i>
+            </span>
+            <div>
+              <p class="font-bold text-sm text-charcoal-900">Cash on Delivery</p>
+              <p class="text-xs text-charcoal-500">Pay cash when food arrives</p>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            (click)="setPaymentMethod('pay_at_restaurant')"
+            [disabled]="orderType === 'delivery'"
+            class="p-4 rounded-xl border-2 text-left flex items-center gap-3 transition disabled:opacity-45 disabled:cursor-not-allowed"
+            [ngClass]="
+              paymentMethod === 'pay_at_restaurant'
+                ? 'border-brand-600 bg-brand-50/70'
+                : 'border-warm-border hover:border-gray-300'
+            "
+          >
+            <span class="w-10 h-10 rounded-xl bg-gray-100 text-charcoal-900 flex items-center justify-center shrink-0">
+              <i class="pi pi-building text-base"></i>
+            </span>
+            <div>
+              <p class="font-bold text-sm text-charcoal-900">Pay at Restaurant</p>
+              <p class="text-xs text-charcoal-500">Pay at Hamro Restro counter</p>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            (click)="setPaymentMethod('esewa')"
+            class="p-4 rounded-xl border-2 text-left flex items-center gap-3 transition"
+            [ngClass]="
+              paymentMethod === 'esewa'
+                ? 'border-[#60BB46] bg-[#60BB46]/10'
+                : 'border-warm-border hover:border-gray-300'
+            "
+          >
+            <span class="w-10 h-10 rounded-xl bg-[#60BB46] text-white font-extrabold text-xs flex items-center justify-center shrink-0">
+              eSewa
+            </span>
+            <div>
+              <p class="font-bold text-sm text-charcoal-900">eSewa Wallet</p>
+              <p class="text-xs text-charcoal-500">Fast digital wallet (Nepal)</p>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            (click)="setPaymentMethod('khalti')"
+            class="p-4 rounded-xl border-2 text-left flex items-center gap-3 transition"
+            [ngClass]="
+              paymentMethod === 'khalti'
+                ? 'border-[#5C2D91] bg-[#5C2D91]/10'
+                : 'border-warm-border hover:border-gray-300'
+            "
+          >
+            <span class="w-10 h-10 rounded-xl bg-[#5C2D91] text-white font-extrabold text-xs flex items-center justify-center shrink-0">
+              Khalti
+            </span>
+            <div>
+              <p class="font-bold text-sm text-charcoal-900">Khalti Wallet</p>
+              <p class="text-xs text-charcoal-500">Instant Khalti / Mobile Banking</p>
+            </div>
+          </button>
+        </div>
+
+        <!-- Simulated Nepali Wallet Info Banner -->
+        <div
+          *ngIf="paymentMethod === 'esewa' || paymentMethod === 'khalti'"
+          class="rounded-xl p-4 text-xs sm:text-sm flex items-start gap-3 border"
+          [ngClass]="
+            paymentMethod === 'esewa'
+              ? 'bg-[#60BB46]/10 border-[#60BB46]/30 text-charcoal-900'
+              : 'bg-[#5C2D91]/10 border-[#5C2D91]/30 text-charcoal-900'
+          "
+        >
+          <i class="pi pi-info-circle mt-0.5 text-base" [ngClass]="paymentMethod === 'esewa' ? 'text-[#60BB46]' : 'text-[#5C2D91]'"></i>
+          <div>
+            <p class="font-bold">
+              {{ paymentMethod === 'esewa' ? 'eSewa' : 'Khalti' }} Selected (Demo Mode)
+            </p>
+            <p class="text-charcoal-600 mt-0.5">
+              Your order will be confirmed immediately without charging a real payment gateway.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Right Summary Column -->
+    <aside class="lg:col-span-4 bg-white rounded-2xl border border-warm-border p-6 shadow-card space-y-4 lg:sticky lg:top-24">
+      <h2 class="text-lg font-extrabold text-charcoal-900">Order Summary</h2>
+
+      <div class="divide-y divide-gray-100 max-h-64 overflow-y-auto pr-1">
+        <div
+          *ngFor="let item of items$ | async"
+          class="py-2.5 flex items-center justify-between gap-3 text-sm"
+        >
+          <div class="min-w-0">
+            <p class="font-semibold text-charcoal-900 truncate">
+              {{ item.quantity }}x {{ item.food.name }}
+            </p>
+          </div>
+          <span class="font-semibold text-charcoal-900 shrink-0">
+            {{ item.lineTotal | currency:'NPR':'Rs. ':'1.0-0' }}
+          </span>
+        </div>
+      </div>
+
+      <div *ngIf="summary$ | async as summary" class="border-t border-warm-border pt-4 space-y-2 text-sm">
+        <div class="flex justify-between text-charcoal-600">
+          <span>Subtotal</span>
+          <span class="font-semibold text-charcoal-900">{{ summary.subtotal | currency:'NPR':'Rs. ':'1.0-0' }}</span>
+        </div>
+        <div class="flex justify-between text-charcoal-600">
+          <span>Delivery Charge</span>
+          <span class="font-semibold text-charcoal-900">
+            {{ summary.deliveryFee > 0 ? (summary.deliveryFee | currency:'NPR':'Rs. ':'1.0-0') : 'Free' }}
+          </span>
+        </div>
+        <div class="flex justify-between text-charcoal-600">
+          <span>VAT (13%)</span>
+          <span class="font-semibold text-charcoal-900">{{ summary.tax | currency:'NPR':'Rs. ':'1.0-0' }}</span>
+        </div>
+        <div class="border-t border-warm-border pt-3 flex justify-between items-center">
+          <span class="font-bold text-base text-charcoal-900">Final Total</span>
+          <span class="font-extrabold text-xl text-brand-600">{{ summary.total | currency:'NPR':'Rs. ':'1.0-0' }}</span>
+        </div>
+      </div>
+
+      <button
+        type="submit"
+        class="w-full py-3.5 px-5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-base shadow-sm transition"
+      >
+        Place Order
+      </button>
+    </aside>
+  </form>
+</div>

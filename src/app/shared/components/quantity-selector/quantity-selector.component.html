@@ -1,0 +1,33 @@
+<div
+  class="inline-flex items-center rounded-xl border border-warm-border bg-white shadow-sm"
+  [ngClass]="compact ? 'p-0.5' : 'p-1'"
+>
+  <button
+    type="button"
+    (click)="decrease()"
+    [disabled]="quantity <= min"
+    aria-label="Decrease quantity"
+    class="flex items-center justify-center rounded-lg text-charcoal-900 hover:bg-brand-50 hover:text-brand-600 disabled:opacity-40 disabled:pointer-events-none transition"
+    [ngClass]="compact ? 'w-8 h-8' : 'w-10 h-10'"
+  >
+    <i class="pi pi-minus text-xs"></i>
+  </button>
+
+  <span
+    class="font-semibold text-charcoal-900 text-center select-none"
+    [ngClass]="compact ? 'w-8 text-sm' : 'w-10 text-base'"
+  >
+    {{ quantity }}
+  </span>
+
+  <button
+    type="button"
+    (click)="increase()"
+    [disabled]="quantity >= max"
+    aria-label="Increase quantity"
+    class="flex items-center justify-center rounded-lg text-charcoal-900 hover:bg-brand-50 hover:text-brand-600 disabled:opacity-40 disabled:pointer-events-none transition"
+    [ngClass]="compact ? 'w-8 h-8' : 'w-10 h-10'"
+  >
+    <i class="pi pi-plus text-xs"></i>
+  </button>
+</div>

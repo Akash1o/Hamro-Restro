@@ -1,0 +1,93 @@
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+  <!-- Header + Search -->
+  <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-charcoal-900">Our Menu</h1>
+      <p class="text-sm text-charcoal-500 mt-1">
+        Tap any dish to customize toppings and portions.
+      </p>
+    </div>
+
+    <div class="w-full md:w-80">
+      <app-search-bar
+        [query]="searchQuery"
+        (queryChange)="onSearchChange($event)"
+        placeholder="Search dishes..."
+      ></app-search-bar>
+    </div>
+  </div>
+
+  <!-- Sticky Category Filter Pills -->
+  <div class="sticky top-16 z-20 bg-warm-bg/95 backdrop-blur py-2 -mx-4 px-4 sm:mx-0 sm:px-0 border-b border-warm-border/60">
+    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+      <button
+        *ngFor="let cat of categories$ | async; trackBy: trackById"
+        type="button"
+        (click)="selectCategory(cat.id)"
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap border active:scale-95 transition shrink-0"
+        [ngClass]="
+          selectedCategory === cat.id
+            ? 'bg-brand-600 border-brand-600 text-white shadow-sm'
+            : 'bg-white border-warm-border text-charcoal-600 hover:border-brand-600 hover:text-brand-600'
+        "
+      >
+        <i [class]="cat.icon + ' text-xs'"></i>
+        <span>{{ cat.name }}</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Results Grid -->
+  <ng-container *ngIf="filteredItems$ | async as items">
+    <div class="flex items-center justify-between gap-3 text-xs sm:text-sm text-charcoal-500">
+      <span>Showing <strong class="text-charcoal-900">{{ items.length }}</strong> dishes</span>
+      <select
+        [ngModel]="sortBy"
+        (ngModelChange)="onSortChange($event)"
+        aria-label="Sort dishes"
+        class="px-3 py-1.5 rounded-xl bg-white border border-warm-border text-charcoal-900 font-semibold text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-600/30"
+      >
+        <option value="featured">Sort: Featured</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+      </select>
+    </div>
+
+    <div
+      *ngIf="items.length > 0; else emptyState"
+      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
+    >
+      <app-food-card
+        *ngFor="let item of items; trackBy: trackById"
+        [food]="item"
+        (selectFood)="openFoodDetails($event)"
+        (quickAdd)="onQuickAdd($event)"
+      ></app-food-card>
+    </div>
+
+    <ng-template #emptyState>
+      <div class="bg-white rounded-3xl border border-warm-border p-10 text-center max-w-md mx-auto my-8 shadow-card">
+        <div class="w-14 h-14 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center mx-auto mb-4">
+          <i class="pi pi-search text-2xl"></i>
+        </div>
+        <h3 class="text-lg font-bold text-charcoal-900">No dishes found</h3>
+        <p class="text-sm text-charcoal-500 mt-1 mb-5">
+          Try clearing your search or switching to another category.
+        </p>
+        <button
+          type="button"
+          (click)="resetFilters()"
+          class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition"
+        >
+          Reset Filters
+        </button>
+      </div>
+    </ng-template>
+  </ng-container>
+</div>
+
+<app-food-details
+  [(visible)]="detailsVisible"
+  [food]="selectedFood"
+  (addedToCart)="showAddedToast($event)"
+></app-food-details>

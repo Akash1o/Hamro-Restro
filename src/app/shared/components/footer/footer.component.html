@@ -1,0 +1,74 @@
+<footer class="bg-charcoal-900 text-gray-300 mt-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div
+      *ngIf="restaurant$ | async as restaurant"
+      class="grid grid-cols-1 md:grid-cols-3 gap-8"
+    >
+      <!-- Brand -->
+      <div>
+        <div class="flex items-center gap-2.5 mb-3">
+          <span class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center font-extrabold text-lg">
+            H
+          </span>
+          <span class="text-white font-bold text-xl tracking-tight">
+            {{ restaurant.name }}
+          </span>
+        </div>
+        <p class="text-sm text-gray-400 leading-relaxed max-w-sm">
+          {{ restaurant.description }}
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h3 class="text-white font-semibold text-sm uppercase tracking-wider mb-4">
+          Explore
+        </h3>
+        <ul class="space-y-2.5 text-sm">
+          <li>
+            <a routerLink="/" class="hover:text-brand-500 transition">Home</a>
+          </li>
+          <li>
+            <a routerLink="/menu" class="hover:text-brand-500 transition">Full Menu</a>
+          </li>
+          <li>
+            <a routerLink="/cart" class="hover:text-brand-500 transition">Your Cart</a>
+          </li>
+          <li>
+            <a routerLink="/checkout" class="hover:text-brand-500 transition">Checkout</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Contact & Hours -->
+      <div>
+        <h3 class="text-white font-semibold text-sm uppercase tracking-wider mb-4">
+          Visit &amp; Contact
+        </h3>
+        <ul class="space-y-2.5 text-sm text-gray-400">
+          <li class="flex items-start gap-2.5">
+            <i class="pi pi-map-marker text-brand-500 mt-0.5"></i>
+            <span>{{ restaurant.address }}</span>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <i class="pi pi-clock text-brand-500"></i>
+            <span>{{ restaurant.hours }}</span>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <i class="pi pi-phone text-brand-500"></i>
+            <span>{{ restaurant.phone }}</span>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <i class="pi pi-envelope text-brand-500"></i>
+            <span>{{ restaurant.email }}</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-t border-gray-800 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-500">
+      <p>&copy; {{ currentYear }} Hamro Restro. All rights reserved.</p>
+      <p>Freshly crafted for mobile &amp; desktop ordering.</p>
+    </div>
+  </div>
+</footer>

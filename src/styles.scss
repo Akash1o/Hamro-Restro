@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand-primary: #E85D04;
+  --brand-primary-hover: #D04E00;
+  --brand-soft: #FFF4ED;
+  --warm-bg: #FAF8F5;
+  --charcoal-text: #1F2937;
+  --primary-color: #E85D04;
+  --primary-color-text: #FFFFFF;
+}
+
+html,
+body {
+  background-color: var(--warm-bg);
+  color: var(--charcoal-text);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom PrimeNG overrides so components match our warm restaurant theme */
+.p-component {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+.p-button {
+  border-radius: 0.75rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.p-dialog {
+  border-radius: 1.25rem;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(31, 41, 55, 0.16);
+}
+
+.p-dialog .p-dialog-header {
+  border-bottom: 1px solid #F3F4F6;
+  padding: 1.25rem 1.5rem;
+}
+
+.p-dialog .p-dialog-content {
+  padding: 1.5rem;
+}
+
+.p-toast .p-toast-message {
+  border-radius: 0.875rem;
+}
