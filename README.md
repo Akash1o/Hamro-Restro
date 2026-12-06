@@ -3,7 +3,7 @@
 A modern, mobile-first **Restaurant Online Ordering Progressive Web Application (PWA)** built with **Angular 15**, **PrimeNG**, and **Tailwind CSS**. Designed to deliver a native food-ordering app experience with a Nepali & International menu, persistent cart, and Nepali Rupee (`Rs.`) checkout supporting Cash on Delivery, Pay at Restaurant, eSewa, and Khalti (demo mode).
 
 ## Live Demo
-- **Live URL:** hamro-restro.vercel.app
+- **Live URL:** https://hamro-restro.vercel.app
 - **Repository:** https://github.com/Akash1o/Hamro-Restro
 
 ---
